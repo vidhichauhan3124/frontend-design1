@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+:root {
+  --background: #040508;
+  --foreground: #f5f5f7;
+  --gold-primary: #e8b856;
+  --gold-soft: #c9a35e;
+  --gold-bright: #f7d98e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+html,
+body {
+  background-color: #040508;
+  color: #f5f5f7;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Smooth cinematic keyframes */
+@keyframes fadeUpCinematic {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes fadeDownCinematic {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes starFlareIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes starBreathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes rayShimmerX {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scaleX(1.04);
+  }
+}
+
+@keyframes rayShimmerY {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scaleY(0.9);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.06);
+  }
+}
+
+@keyframes nebulaDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(10px, -8px, 0) scale(1.04) rotate(2deg);
+  }
+  66% {
+    transform: translate3d(-8px, 6px, 0) scale(0.97) rotate(-2deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes beaconPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -120% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+@keyframes modalReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeUpCinematic 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-down {
+  opacity: 0;
+  animation: fadeDownCinematic 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-star-in {
+  opacity: 0;
+  animation: starFlareIn 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-star-breathe {
+  animation: starBreathe 5.5s ease-in-out infinite;
+}
+
+.animate-ray-x {
+  animation: rayShimmerX 6s ease-in-out infinite;
+}
+
+.animate-ray-y {
+  animation: rayShimmerY 7s ease-in-out infinite;
+}
+
+.animate-nebula {
+  animation: nebulaDrift 18s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-beacon {
+  animation: beaconPulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-modal-reveal {
+  animation: modalReveal 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.gold-shimmer-text {
+  color: #ebc060;
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .gold-shimmer-text {
+    background: linear-gradient(
+      110deg,
+      #d9a543 0%,
+      #f3cf7a 32%,
+      #fff1c2 48%,
+      #e8b856 64%,
+      #d89f3a 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: goldShimmer 9s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-down,
+  .animate-star-in {
+    opacity: 1;
+    animation: none;
+    transform: none;
+    filter: none;
+  }
+  .animate-star-breathe,
+  .animate-ray-x,
+  .animate-ray-y,
+  .animate-nebula,
+  .animate-float-slow,
+  .animate-beacon,
+  .gold-shimmer-text {
+    animation: none;
+  }
+}
